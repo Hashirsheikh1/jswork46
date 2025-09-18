@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h3>Is the character a vowel?</h3>
+  <input id="ch" type="text" maxlength="1" placeholder="Enter 1 character">
+  <button id="checkBtn">Check</button>
+  <p id="result"></p>
+
+  <script>
+    function isVowel(c) {
+      return /^[aeiou]$/i.test(c); 
+    }
+
+    function check() {
+      const c = document.getElementById('ch').value;
+      const resultEl = document.getElementById('result');
+
+      if (c.length !== 1) {
+        resultEl.textContent = 'Please enter exactly one character.';
+        return;
+      }
+      resultEl.textContent = String(isVowel(c)); 
+    }
+
+    document.getElementById('checkBtn').addEventListener('click', check);
+    document.getElementById('ch').addEventListener('keydown', e => {
+      if (e.key === 'Enter') check();
+    });
+  </script>
+</body>
+</html>
